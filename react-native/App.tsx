@@ -97,8 +97,8 @@ export default function App() {
   const [updates, setUpdates] = useState(0);
   const [mapRoute, setMapRoute] = useState<AtlasRoutePlan | null>(null);
   const [onlineRoute, setOnlineRoute] = useState<AtlasRoute | null>(null); // the online route the map shows, with its guidance
-  // The map's route: the online route with its guidance, or the plan's line.
-  const shownRoute = useMemo(() => (onlineRoute ? atlasMapRoute(onlineRoute) : mapRoute && atlasMapRoute(mapRoute)), [onlineRoute, mapRoute]);
+  // The map's route: the online route with its guidance, or the plan as it is (its guidance and speed limits too).
+  const shownRoute = useMemo(() => (onlineRoute ? atlasMapRoute(onlineRoute) : mapRoute), [onlineRoute, mapRoute]);
   const [snapshot, setSnapshot] = useState<AtlasNavigationSnapshot | null>(null);
   const [freeSnapshot, setFreeSnapshot] = useState<AtlasFreeDriveSnapshot | null>(null);
   const [mapPosition, setMapPosition] = useState<readonly [number, number] | null>(null); // free drive: where the map opened

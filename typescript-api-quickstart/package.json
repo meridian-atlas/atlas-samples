@@ -7,7 +7,7 @@
     "node": ">=20.6"
   },
   "dependencies": {
-    "@meridian-atlas/api": "1.0.0"
+    "@meridian-atlas/api": "1.0.1"
   },
   "scripts": {
     "start": "node --env-file=.env index.mjs"
