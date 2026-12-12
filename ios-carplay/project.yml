@@ -1,0 +1,67 @@
+# Generate the Xcode project with XcodeGen (https://github.com/yonaskolb/XcodeGen): `xcodegen generate`.
+# AtlasCarPlaySample.xcodeproj is this file's output, committed so you can open it without XcodeGen.
+name: AtlasCarPlaySample
+options:
+  deploymentTarget:
+    iOS: '16.0'
+packages:
+  # The Meridian Atlas SDK: a Swift package with the compiled MeridianAtlas framework.
+  MeridianAtlas:
+    url: https://github.com/meridian-atlas/atlas-swift
+    exactVersion: 1.0.0
+settings:
+  base:
+    SWIFT_VERSION: '5.0'
+targets:
+  AtlasCarPlaySample:
+    type: application
+    platform: iOS
+    sources: [Sources]
+    dependencies:
+      - package: MeridianAtlas
+    # Your API key, bundle ID and team: Config/Atlas.xcconfig reads them from Config/Secrets.xcconfig (git-ignored).
+    configFiles:
+      Debug: Config/Atlas.xcconfig
+      Release: Config/Atlas.xcconfig
+    info:
+      path: Sources/Info.plist
+      properties:
+        CFBundleDisplayName: Atlas CarPlay
+        UILaunchScreen: {}
+        UIBackgroundModes: [location]
+        NSLocationWhenInUseUsageDescription: Guide you along your route.
+        # Your Atlas app key, from Config/Secrets.xcconfig. The service and map viewer are Atlas's own.
+        AtlasAPIKey: $(ATLAS_API_KEY)
+        # CarPlay: the car screen, its dashboard and the instrument cluster, each connected to
+        # AtlasCarPlay.shared by the SDK's ready-made scene delegates.
+        CPSupportsDashboardNavigationScene: true
+        CPSupportsInstrumentClusterNavigationScene: true
+        UIApplicationSceneManifest:
+          UIApplicationSupportsMultipleScenes: true
+          UISceneConfigurations:
+            CPTemplateApplicationSceneSessionRoleApplication:
+              - UISceneConfigurationName: CarPlay
+                UISceneClassName: CPTemplateApplicationScene
+                UISceneDelegateClassName: AtlasCarPlaySceneDelegate
+            CPTemplateApplicationDashboardSceneSessionRoleApplication:
+              - UISceneConfigurationName: CarPlay dashboard
+                UISceneClassName: CPTemplateApplicationDashboardScene
+                UISceneDelegateClassName: AtlasCarPlayDashboardSceneDelegate
+            CPTemplateApplicationInstrumentClusterSceneSessionRoleApplication:
+              - UISceneConfigurationName: CarPlay instrument cluster
+                UISceneClassName: CPTemplateApplicationInstrumentClusterScene
+                UISceneDelegateClassName: AtlasCarPlayInstrumentClusterSceneDelegate
+    entitlements:
+      path: Sources/AtlasCarPlaySample.entitlements
+      properties:
+        # Apple grants this per app; the Simulator's CarPlay window doesn't check it.
+        com.apple.developer.carplay-maps: true
+    settings:
+      base:
+        TARGETED_DEVICE_FAMILY: '1'
+        # A build for app review adds ATLAS_REVIEW here, so reviewers get the simulated drive
+        # (debug builds have it already): SWIFT_ACTIVE_COMPILATION_CONDITIONS: $(inherited) ATLAS_REVIEW
+    scheme:
+      # Tick this in the scheme's Run arguments for the simulated drive (Simulate drive) on the phone and the car screen.
+      commandLineArguments:
+        "-AtlasDeveloperControls YES": false

@@ -1,0 +1,10 @@
+// The sample's build settings. Your own values go in Secrets.xcconfig beside this file, which git ignores:
+// copy Secrets.example.xcconfig to Secrets.xcconfig and fill it in (README.md).
+
+// The bundle ID. Your Atlas app key must list it: set your own in Secrets.xcconfig.
+PRODUCT_BUNDLE_IDENTIFIER = com.example.atlas.carplay
+
+// Your Atlas app key (Info.plist's AtlasAPIKey). Empty here: set it in Secrets.xcconfig.
+ATLAS_API_KEY =
+
+#include? "Secrets.xcconfig"
