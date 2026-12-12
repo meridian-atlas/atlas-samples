@@ -1,0 +1,49 @@
+# macOS
+.DS_Store
+
+# Your keys: each sample reads its key from one of these, never from a committed file
+.env
+.env.*
+!.env.example
+Secrets.xcconfig
+
+# Xcode and Swift Package Manager
+build/
+DerivedData/
+xcuserdata/
+*.xcuserstate
+*.xccheckout
+*.moved-aside
+*.hmap
+*.ipa
+*.dSYM
+*.dSYM.zip
+.build/
+.swiftpm/
+.xcode.env.local
+
+# CocoaPods
+Pods/
+vendor/bundle/
+
+# Node and React Native
+node_modules/
+npm-debug.log*
+yarn-error.log
+*.jsbundle
+.metro-health-check*
+*.tgz
+coverage/
+
+# Android and Gradle
+.gradle/
+.kotlin/
+.cxx/
+local.properties
+.idea/
+*.iml
+*.hprof
+*.apk
+*.aab
+*.keystore
+!react-native/android/app/debug.keystore
