@@ -9,7 +9,7 @@
     "start": "react-native start"
   },
   "dependencies": {
-    "@meridian-atlas/react-native": "1.0.1",
+    "@meridian-atlas/react-native": "1.2.0",
     "@react-native/new-app-screen": "0.88.1",
     "react": "19.3.0",
     "react-native": "0.88.1",

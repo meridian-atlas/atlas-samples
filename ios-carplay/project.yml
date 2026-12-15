@@ -8,7 +8,7 @@ packages:
   # The Meridian Atlas SDK: a Swift package with the compiled MeridianAtlas framework.
   MeridianAtlas:
     url: https://github.com/meridian-atlas/atlas-swift
-    exactVersion: 1.0.1
+    exactVersion: 1.2.0
 settings:
   base:
     SWIFT_VERSION: '5.0'

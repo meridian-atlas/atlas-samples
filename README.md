@@ -2,7 +2,7 @@
 
 Sample apps for the [Meridian Atlas](https://meridianatlas.dev) SDK: turn-by-turn guidance with lanes and speed
 limits, rerouting, free drive, the 3D map, CarPlay, and routes from the Atlas service. Each sample installs the
-public 1.0.1 packages and is a complete app you can run and copy from.
+public 1.2.0 packages and is a complete app you can run and copy from.
 
 | Sample | Platform | What it shows |
 |---|---|---|
@@ -74,9 +74,9 @@ Docs: [Servers (TypeScript)](https://meridianatlas.dev/docs/server-typescript).
 
 | Sample | Package | Version |
 |---|---|---|
-| `ios-carplay` | Swift package `https://github.com/meridian-atlas/atlas-swift`, library `MeridianAtlas` | 1.0.1 |
-| `react-native` | `@meridian-atlas/react-native` on npm | 1.0.1 |
-| `typescript-api-quickstart` | `@meridian-atlas/api` on npm | 1.0.1 |
+| `ios-carplay` | Swift package `https://github.com/meridian-atlas/atlas-swift`, library `MeridianAtlas` | 1.2.0 |
+| `react-native` | `@meridian-atlas/react-native` on npm | 1.2.0 |
+| `typescript-api-quickstart` | `@meridian-atlas/api` on npm | 1.2.0 |
 
 ## Documentation
 

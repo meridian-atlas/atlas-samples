@@ -16,7 +16,7 @@ which git ignores.
 
 In this folder:
 
-1. `npm install` (installs `@meridian-atlas/api` 1.0.1 from npm).
+1. `npm install` (installs `@meridian-atlas/api` 1.2.0 from npm).
 2. Copy `.env.example` to `.env` and set `ATLAS_API_KEY` to your server key.
    Leave `ATLAS_BASE_URL` out to use the Atlas service
    (`https://api.meridianatlas.dev`), or set the address Meridian gave you.

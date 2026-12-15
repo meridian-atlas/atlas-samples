@@ -51,7 +51,7 @@ control.
    the key to the app as `AtlasAPIKey`. Without a key the app stops at launch and says what to do.
 
 2. Open `AtlasCarPlaySample.xcodeproj`. Xcode fetches the Meridian Atlas Swift package
-   (`https://github.com/meridian-atlas/atlas-swift`, version 1.0.1). The project is generated from
+   (`https://github.com/meridian-atlas/atlas-swift`, version 1.2.0). The project is generated from
    `project.yml` by [XcodeGen](https://github.com/yonaskolb/XcodeGen); after changing `project.yml`, run
    `xcodegen generate`.
 

@@ -45,7 +45,7 @@ Xcode project, `applicationId` in `android/app/build.gradle`), list your own on 
 In this folder:
 
 ```bash
-npm install                        # the app's packages, @meridian-atlas/react-native 1.0.1 among them
+npm install                        # the app's packages, @meridian-atlas/react-native 1.2.0 among them
 cd ios && pod install && cd ..     # iOS only
 ATLAS_API_KEY=your-app-key npx react-native start --reset-cache   # the JavaScript bundler, then in another terminal:
 npx react-native run-ios           # or run-android
